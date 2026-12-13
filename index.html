@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula Claude · Huca Habitat</title>
+<meta name="description" content="Material de prácticas del Curso de automatización de tareas con Claude para Huca Habitat, S.L. Impartido por DAPEN Centro de Estudios.">
+<link rel="icon" type="image/png" href="logo_dapen.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ebano:#1A1A1A;--dorado:#ABA279;--dorado-claro:#C9BF94;--dorado-prof:#6B6240;--arena:#E8E0CF;--roble:#8B6A4A;--lino:#F7F4EE;--nogal:#5A4332;--grafito:#4A4744;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--lino);color:var(--ebano);font-family:Jost,Verdana,sans-serif;font-weight:300;font-size:17px;line-height:1.55}
+a{color:var(--dorado-prof)}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;margin:0;line-height:1.1}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.line{display:block;width:72px;height:2px;background:var(--dorado);margin:16px 0 0}
+.eyebrow{margin:0;font-size:13px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--dorado-prof)}
+/* Cabecera */
+header.hero{background:var(--ebano);color:var(--lino)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 0;border-bottom:1px solid rgba(171,162,121,.35);flex-wrap:wrap}
+.topbar img.hurtado{width:210px;height:auto;display:block}
+.dapen{display:flex;align-items:center;gap:14px;background:var(--lino);color:var(--ebano);border-radius:12px;padding:8px 16px 8px 10px;text-decoration:none}
+.dapen img{width:58px;height:auto;display:block}
+.dapen span{font-size:13px;line-height:1.3;color:var(--grafito)}
+.dapen strong{display:block;color:var(--ebano);font-weight:500;font-size:14px}
+.hero-body{padding:64px 0 56px;display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:end}
+.hero .eyebrow{color:var(--dorado-claro)}
+.hero h1{font-size:clamp(40px,5.4vw,66px);color:var(--lino);margin-top:18px}
+.hero h1 em{font-style:italic;color:var(--dorado)}
+.hero p.lead{color:rgba(247,244,238,.86);font-size:18px;max-width:620px;margin:22px 0 0}
+.client{margin:28px 0 0;font-size:15px;color:var(--dorado-claro)}
+.dl{background:#232120;border:1px solid rgba(171,162,121,.35);border-radius:14px;padding:26px}
+.dl h2{font-size:26px;color:var(--lino)}
+.dl p{color:rgba(247,244,238,.78);font-size:15px;margin:8px 0 18px}
+.dl .stack{display:flex;flex-direction:column;gap:10px}
+/* Botones */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:10px 18px;border-radius:30px;font-size:15px;font-weight:400;text-decoration:none;line-height:1.25}
+.btn svg{flex:none}
+.btn-gold{background:var(--dorado);color:var(--ebano);font-weight:500}
+.btn-gold:hover{background:var(--dorado-claro)}
+.btn-ghost{border:1px solid var(--dorado);color:var(--lino)}
+.btn-ghost:hover{background:rgba(171,162,121,.15)}
+.btn-dark{background:var(--ebano);color:var(--lino)}
+.btn-dark:hover{background:var(--nogal)}
+.btn-line{border:1px solid var(--dorado-prof);color:var(--ebano)}
+.btn-line:hover{background:var(--arena)}
+/* Datos */
+.facts{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid rgba(171,162,121,.35)}
+.facts div{padding:22px 18px;border-right:1px solid rgba(171,162,121,.2)}
+.facts div:last-child{border-right:0}
+.facts dt{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dorado-claro);font-weight:500}
+.facts dd{margin:6px 0 0;font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;font-weight:600;color:var(--lino)}
+/* Skills */
+.skills{margin:-1px 0 0;padding:56px 0 0}
+.skills .box{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;background:var(--arena);border-radius:15px;padding:28px 32px}
+.skills .ico{width:64px;height:64px;border-radius:50%;background:var(--ebano);display:grid;place-items:center;color:var(--dorado)}
+.skills h2{font-size:32px}
+.skills p{margin:6px 0 0;color:var(--grafito)}
+/* Fichas */
+section.block{padding:72px 0 8px}
+.block-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
+.block-head h2{font-size:clamp(34px,4vw,46px);margin-top:10px}
+.block-head p{margin:14px 0 0;color:var(--grafito);max-width:620px}
+.count{font-size:15px;color:var(--grafito)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card{background:#fff;border:1px solid var(--arena);border-radius:10px;padding:28px;box-shadow:0 1px 2px rgba(26,26,26,.04)}
+.card-head{display:flex;gap:18px;align-items:center}
+.num{font-family:"Cormorant Garamond",Georgia,serif;font-size:48px;font-weight:600;line-height:1;color:var(--dorado-prof);min-width:58px}
+.card h3{font-size:27px;margin-top:4px}
+.card .sub{color:var(--grafito);margin:14px 0 18px;font-size:16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+details{margin-top:18px;border-top:1px solid var(--arena);padding-top:12px}
+summary{cursor:pointer;font-weight:500;font-size:15px;min-height:32px;display:flex;align-items:center;color:var(--ebano)}
+summary::marker{color:var(--roble)}
+ul.files{list-style:none;margin:8px 0 0;padding:0;max-height:360px;overflow:auto}
+ul.files a{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:8px 6px;border-bottom:1px solid #F0EBE0;text-decoration:none;color:var(--ebano);font-size:14.5px}
+ul.files a:hover{background:var(--lino)}
+.tag{font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--lino);background:var(--roble);border-radius:4px;padding:3px 0;text-align:center}
+.fn{overflow-wrap:anywhere}
+.sz{color:var(--grafito);font-size:13px;white-space:nowrap}
+.nofiles{margin:18px 0 0;font-size:15px;color:var(--grafito);border-top:1px solid var(--arena);padding-top:14px}
+/* Repaso */
+.review{display:grid;grid-template-columns:1.2fr 1fr;gap:22px}
+.panel{background:#fff;border:1px solid var(--arena);border-radius:15px;padding:30px}
+.panel.dark{background:var(--ebano);color:var(--lino);border-color:var(--ebano)}
+.panel h3{font-size:28px}
+.panel.dark h3{color:var(--lino)}
+.panel .intro{color:var(--grafito);margin:10px 0 18px;font-size:16px}
+.panel.dark .intro{color:rgba(247,244,238,.8)}
+ul.dapenr{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ul.dapenr li{display:flex;gap:16px;align-items:center}
+.let{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--dorado);display:grid;place-items:center;font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;font-weight:700;color:var(--dorado)}
+ul.dapenr strong{display:block;font-weight:500;color:var(--lino)}
+ul.dapenr span{font-size:15px;color:rgba(247,244,238,.78)}
+.stackp{display:grid;gap:22px}
+ol.plain,ul.plain{margin:0;padding-left:20px}
+ol.plain li,ul.plain li{margin:6px 0;font-size:16px}
+code{font-family:Consolas,monospace;font-size:14px;background:var(--lino);border:1px solid var(--arena);border-radius:4px;padding:1px 6px}
+.skills-list{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+/* Pie */
+footer{background:var(--ebano);color:rgba(247,244,238,.82);margin-top:80px;padding:48px 0 36px;font-size:15px}
+footer .cols{display:grid;grid-template-columns:1.3fr 1fr 1.3fr;gap:36px}
+footer h4{margin:0 0 10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dorado-claro);font-weight:500}
+footer a{color:var(--dorado-claro)}
+footer .legal{border-top:1px solid rgba(171,162,121,.3);margin-top:32px;padding-top:18px;font-size:13px;color:rgba(247,244,238,.7)}
+@media (max-width:900px){
+.hero-body,.review,.skills-list,footer .cols{grid-template-columns:1fr}
+.grid{grid-template-columns:1fr}
+.facts{grid-template-columns:repeat(3,1fr)}
+.facts div:nth-child(3){border-right:0}
+.skills .box{grid-template-columns:1fr}
+}
+@media (max-width:520px){.facts{grid-template-columns:repeat(2,1fr)}.topbar img.hurtado{width:170px}.card{padding:22px}}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="wrap">
+<div class="topbar">
+<img class="hurtado" src="logo_hurtado.png" alt="Hurtado · Huca Habitat">
+<a class="dapen" href="https://www.dapencentroestudios.com" target="_blank" rel="noopener"><img src="logo_dapen.png" alt="DAPEN Centro de Estudios"><span>Formación impartida por<strong>DAPEN Centro de Estudios</strong></span></a>
+</div>
+<div class="hero-body">
+<div>
+<p class="eyebrow">Aula del curso · Material de prácticas</p>
+<h1>Curso de automatización de tareas con <em>Claude</em></h1>
+<p class="lead">Descarga aquí las fichas de cada sesión y los archivos de trabajo de los ejercicios. Todo el material está preparado para Oficina Técnica, Marketing / Comercial y Dirección / Administración / Compras.</p>
+<p class="client">Formación para Huca Habitat, S.L. · Beniparrell (Valencia)</p>
+</div>
+<div class="dl">
+<h2>Descarga completa</h2>
+<p>Todo el material del curso, en partes para que la descarga sea más ligera.</p>
+<div class="stack">
+<a class="btn btn-gold" href="zip/Fichas_PDF_Curso_Claude_Huca_Habitat.zip" download><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></svg><span>Las 15 fichas en PDF (ZIP) · 1,1 MB</span></a>
+<a class="btn btn-gold" href="zip/Material_completo_curso_Huca_Habitat_parte1.zip" download><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span>Todo el material · parte 1 (las 15 fichas, recursos fichas 3-10) · 17,5 MB</span></a><a class="btn btn-gold" href="zip/Material_completo_curso_Huca_Habitat_parte2.zip" download><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span>Todo el material · parte 2 (recursos fichas 10-12) · 18,3 MB</span></a><a class="btn btn-gold" href="zip/Material_completo_curso_Huca_Habitat_parte3.zip" download><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span>Todo el material · parte 3 (recursos fichas 12-15) · 14,2 MB</span></a>
+<a class="btn btn-ghost" href="#fichas"><span>Ver las fichas</span></a>
+</div>
+</div>
+</div>
+<dl class="facts">
+<div><dt>Duración</dt><dd>16 horas</dd></div>
+<div><dt>Fichas</dt><dd>15</dd></div>
+<div><dt>Archivos</dt><dd>102</dd></div>
+<div><dt>Departamentos</dt><dd>3</dd></div>
+<div><dt>Formador</dt><dd>Daniel Peña</dd></div>
+<div><dt>Actualizado</dt><dd>13/12/2026</dd></div>
+</dl>
+</div>
+</header>
+
+<section class="skills">
+<div class="wrap">
+<div class="box">
+<div class="ico"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6v14H4zM14 5h6v14h-6z"/><path d="M7 9h0M17 9h0"/></svg></div>
+<div><p class="eyebrow">Recurso del curso</p><h2>Biblioteca de Skills DAPEN</h2><p>Skills listas para instalar en Claude y usar en tu trabajo diario.</p></div>
+<a class="btn btn-dark" href="https://cursoscondaniel2025-coder.github.io/dapen-skills/" target="_blank" rel="noopener"><span>Abrir biblioteca</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+</div>
+</div>
+</section>
+
+<section class="block" id="fichas">
+<div class="wrap">
+<div class="block-head">
+<div><p class="eyebrow">Material del curso</p><h2>Fichas de prácticas</h2><span class="line"></span><p>Cada ficha incluye los ejercicios paso a paso y sus archivos de trabajo.</p></div>
+<p class="count">15 fichas · 102 archivos</p>
+</div>
+<div class="grid">
+<article class="card" id="ficha-01">
+<div class="card-head"><span class="num">01</span><div><p class="eyebrow">Ficha 01</p><h3>Configuración de Claude</h3></div></div>
+<p class="sub">Tu perfil, tu privacidad, tu memoria y cómo encargar el trabajo</p>
+<div class="btns"><a class="btn btn-dark" href="fichas/Ficha_01_Configuracion_de_Claude_Huca_Habitat.pdf" download><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></svg><span>Ficha en PDF · 70 KB</span></a></div>
+<p class="nofiles">Esta ficha no necesita archivos de práctica.</p>
+</article><article class="card" id="ficha-02">
+<div class="card-head"><span class="num">02</span><div><p class="eyebrow">Ficha 02</p><h3>Comunicación eficaz con Claude</h3></div></div>
+<p class="sub">Asignación de rol, método DAPEN+R y prompt de entrevista</p>
+<div class="btns"><a class="btn btn-dark" href="fichas/Ficha_02_Comunicacion_eficaz_con_Claude_Huca_Habitat.pdf" download><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></svg><span>Ficha en PDF · 77 KB</span></a></div>
+<p class="nofiles">Esta ficha no necesita archivos de práctica.</p>
+</article><article class="card" id="ficha-03">
+<div class="card-head"><span class="num">03</span><div><p class="eyebrow">Ficha 03</p><h3>Trabajar con archivos e imágenes</h3></div></div>
+<p class="sub">Exporta los datos de vuestros programas y deja que Claude trabaje con ellos</p>
+<div class="btns"><a class="btn btn-dark" href="fichas/Ficha_03_Trabajar_con_archivos_e_imagenes_Huca_Habitat.pdf" download><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></svg><span>Ficha en PDF · 98 KB</span></a><a class="btn btn-line" href="zip/Recursos_Ficha_03_Huca_Habitat.zip" download><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span>Todos los recursos (ZIP) · 2,1 MB</span></a></div>
+<details><summary>Archivos para la práctica (7)</summary><ul class="files"><li><a href="recursos/Ficha_03/1%20-%20BOM_Aparador_AP-180%20%28exportado%20de%20Inventor%2C%20simulado%29.xlsx" download><span class="tag">XLSX</span><span class="fn">1 - BOM_Aparador_AP-180 (exportado de Inventor, simulado).xlsx</span><span class="sz">6 KB</span></a></li><li><a href="recursos/Ficha_03/2%20-%20Ofertas_2026%20%28exportado%20del%20ERP%2C%20simulado%29.csv" download><span class="tag">CSV</span><span class="fn">2 - Ofertas_2026 (exportado del ERP, simulado).csv</span><span class="sz">1 KB</span></a></li><li><a href="recursos/Ficha_03/3%20-%20Compras_jun-nov_2026%20%28exportado%20del%20ERP%2C%20simulado%29.xlsx" download><span class="tag">XLSX</span><span class="fn">3 - Compras_jun-nov_2026 (exportado del ERP, simulado).xlsx</span><span class="sz">8 KB</span></a></li><li><a href="recursos/Ficha_03/4a%20-%20Pedido_compra_PC-0457%20%28simulado%29.pdf" download><span class="tag">PDF</span><span class="fn">4a - Pedido_compra_PC-0457 (simulado).pdf</span><span class="sz">44 KB</span></a></li><li><a href="recursos/Ficha_03/4b%20-%20Factura_escaneada_TT-2026-1187%20%28simulada%29.jpg" download><span class="tag">JPG</span><span class="fn">4b - Factura_escaneada_TT-2026-1187 (simulada).jpg</span><span class="sz">163 KB</span></a></li><li><a href="recursos/Ficha_03/5%20-%20Plano_Aparador_AP-180%20%28exportado%20de%20Inventor%2C%20simulado%29.pdf" download><span class="tag">PDF</span><span class="fn">5 - Plano_Aparador_AP-180 (exportado de Inventor, simulado).pdf</span><span class="sz">44 KB</span></a></li><li><a href="recursos/Ficha_03/Aparador%20de%20roble%2C%20cuero%20y%20lat%C3%B3n.png" download><span class="tag">PNG</span><span class="fn">Aparador de roble, cuero y latón.png</span><span class="sz">2,0 MB</span></a></li></ul></details>
+</article><article class="card" id="ficha-04">
+<div class="card-head"><span class="num">04</span><div><p class="eyebrow">Ficha 04</p><h3>Trabajar con carpetas</h3></div></div>
+<p class="sub">Claude ordena una carpeta y compara presupuestos de proveedores</p>
+<div class="btns"><a class="btn btn-dark" href="fichas/Ficha_04_Trabajar_con_carpetas_Huca_Habitat.pdf" download><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></svg><span>Ficha en PDF · 55 KB</span></a><a class="btn btn-line" href="zip/Recursos_Ficha_04_Huca_Habitat.zip" download><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span>Todos los recursos (ZIP) · 669 KB</span></a></div>
+<details><summary>Archivos para la práctica (34)</summary><ul class="files"><li><a href="recursos/Ficha_04/Carpeta_desordenada/Acta%20reunion%20comercial%2003-11-2026.docx" download><span class="tag">DOCX</span><span class="fn">Carpeta_desordenada / Acta reunion comercial 03-11-2026.docx</span><span class="sz">36 KB</span></a></li><li><a href="recursos/Ficha_04/Carpeta_desordenada/Captura%20error%20iLogic.png" download><span class="tag">PNG</span><span class="fn">Carpeta_desordenada / Captura error iLogic.png</span><span class="sz">17 KB</span></a></li><li><a href="recursos/Ficha_04/Carpeta_desordenada/carta%20presentacion%20interioristas%20ES.docx" download><span class="tag">DOCX</span><span class="fn">Carpeta_desordenada / carta presentacion interioristas ES.docx</span><span class="sz">36 KB</span></a></li><li><a href="recursos/Ficha_04/Carpeta_desordenada/Catalogo_acabados_madera.pdf" download><span class="tag">PDF</span><span class="fn">Carpeta_desordenada / Catalogo_acabados_madera.pdf</span><span class="sz">22 KB</span></a></li><li><a href="recursos/Ficha_04/Carpeta_desordenada/Compras%20noviembre.xlsx" download><span class="tag">XLSX</span><span class="fn">Carpeta_desordenada / Compras noviembre.xlsx</span><span class="sz">5 KB</span></a></li><li><a href="recursos/Ficha_04/Carpeta_desordenada/Cuadro_mando_oct_2026.xlsx" download><span class="tag">XLSX</span><span class="fn">Carpeta_desordenada / Cuadro_mando_oct_2026.xlsx</span><span class="sz">5 KB</span></a></li><li><a href="recursos/Ficha_04/Carpeta_desordenada/export_clientes_ERP.csv" download><span class="tag">CSV</span><span class="fn">Carpeta_desordenada / export_clientes_ERP.csv</span><span class="sz">1 KB</span></a></li><li><a href="recursos/Ficha_04/Carpeta_desordenada/Extraccion_bloques_planta_hotel.csv" download><span class="tag">CSV</span><span class="fn">Carpeta_desordenada / Extraccion_bloques_planta_hotel.csv</span><span class="sz">1 KB</span></a></li><li><a href="recursos/Ficha_04/Carpeta_desordenada/Factura%20TT-2026-1187.pdf" download><span class="tag">PDF</span><span class="fn">Carpeta_desordenada / Factura TT-2026-1187.pdf</span><span class="sz">23 KB</span></a></li><li><a href="recursos/Ficha_04/Carpeta_desordenada/Ficha%20tecnica%20silla%20SL-090.pdf" download><span class="tag">PDF</span><span class="fn">Carpeta_desordenada / Ficha tecnica silla SL-090.pdf</span><span class="sz">22 KB</span></a></li><li><a href="recursos/Ficha_04/Carpeta_desordenada/foto%20showroom%2001.jpg" download><span class="tag">JPG</span><span class="fn">Carpeta_desordenada / foto showroom 01.jpg</span><span class="sz">24 KB</span></a></li><li><a href="recursos/Ficha_04/Carpeta_desordenada/ideas%20campa%C3%B1a%20email%20enero.txt" download><span class="tag">TXT</span><span class="fn">Carpeta_desordenada / ideas campaña email enero.txt</span><span class="sz">1 KB</span></a></li><li><a href="recursos/Ficha_04/Carpeta_desordenada/IMG_2026_1104_aparador%20%281%29.jpg" download><span class="tag">JPG</span><span class="fn">Carpeta_desordenada / IMG_2026_1104_aparador (1).jpg</span><span class="sz">26 KB</span></a></li><li><a href="recursos/Ficha_04/Carpeta_desordenada/IMG_2026_1104_aparador.jpg" download><span class="tag">JPG</span><span class="fn">Carpeta_desordenada / IMG_2026_1104_aparador.jpg</span><span class="sz">26 KB</span></a></li><li><a href="recursos/Ficha_04/Carpeta_desordenada/Instrucciones_Claude_oficina_tecnica.md" download><span class="tag">MD</span><span class="fn">Carpeta_desordenada / Instrucciones_Claude_oficina_tecnica.md</span><span class="sz">1 KB</span></a></li><li><a href="recursos/Ficha_04/Carpeta_desordenada/Instrucciones_montaje_mesa_MR-240.docx" download><span class="tag">DOCX</span><span class="fn">Carpeta_desordenada / Instrucciones_montaje_mesa_MR-240.docx</span><span class="sz">36 KB</span></a></li><li><a href="recursos/Ficha_04/Carpeta_desordenada/listado%20piezas%20MR-240.xlsx" download><span class="tag">XLSX</span><span class="fn">Carpeta_desordenada / listado piezas MR-240.xlsx</span><span class="sz">5 KB</span></a></li><li><a href="recursos/Ficha_04/Carpeta_desordenada/logo_coleccion_contemporanea.png" download><span class="tag">PNG</span><span class="fn">Carpeta_desordenada / logo_coleccion_contemporanea.png</span><span class="sz">15 KB</span></a></li><li><a href="recursos/Ficha_04/Carpeta_desordenada/memoria%20tecnica%20aparador%20AP-180%20v2%20-%20copia.docx" download><span class="tag">DOCX</span><span class="fn">Carpeta_desordenada / memoria tecnica aparador AP-180 v2 - copia.docx</span><span class="sz">36 KB</span></a></li><li><a href="recursos/Ficha_04/Carpeta_desordenada/memoria%20tecnica%20aparador%20AP-180%20v2.docx" download><span class="tag">DOCX</span><span class="fn">Carpeta_desordenada / memoria tecnica aparador AP-180 v2.docx</span><span class="sz">36 KB</span></a></li><li><a href="recursos/Ficha_04/Carpeta_desordenada/notas%20reunion%20comercial.md" download><span class="tag">MD</span><span class="fn">Carpeta_desordenada / notas reunion comercial.md</span><span class="sz">1 KB</span></a></li><li><a href="recursos/Ficha_04/Carpeta_desordenada/Oferta%20OF-2026-121.pdf" download><span class="tag">PDF</span><span class="fn">Carpeta_desordenada / Oferta OF-2026-121.pdf</span><span class="sz">23 KB</span></a></li><li><a href="recursos/Ficha_04/Carpeta_desordenada/pedidos_compra_nov.csv" download><span class="tag">CSV</span><span class="fn">Carpeta_desordenada / pedidos_compra_nov.csv</span><span class="sz">1 KB</span></a></li><li><a href="recursos/Ficha_04/Carpeta_desordenada/Plano%20aparador%20AP-180.pdf" download><span class="tag">PDF</span><span class="fn">Carpeta_desordenada / Plano aparador AP-180.pdf</span><span class="sz">22 KB</span></a></li><li><a href="recursos/Ficha_04/Carpeta_desordenada/Presentacion%20coleccion%20contemporanea.pptx" download><span class="tag">PPTX</span><span class="fn">Carpeta_desordenada / Presentacion coleccion contemporanea.pptx</span><span class="sz">29 KB</span></a></li><li><a href="recursos/Ficha_04/Carpeta_desordenada/Procedimiento_recepcion_mercancia.docx" download><span class="tag">DOCX</span><span class="fn">Carpeta_desordenada / Procedimiento_recepcion_mercancia.docx</span><span class="sz">36 KB</span></a></li><li><a href="recursos/Ficha_04/Carpeta_desordenada/Propuesta%20hotel%20Lyon%20v1.pptx" download><span class="tag">PPTX</span><span class="fn">Carpeta_desordenada / Propuesta hotel Lyon v1.pptx</span><span class="sz">29 KB</span></a></li><li><a href="recursos/Ficha_04/Carpeta_desordenada/render%20mesa%20MR-240.png" download><span class="tag">PNG</span><span class="fn">Carpeta_desordenada / render mesa MR-240.png</span><span class="sz">18 KB</span></a></li><li><a href="recursos/Ficha_04/Carpeta_desordenada/Resultados_Q3_direccion.pptx" download><span class="tag">PPTX</span><span class="fn">Carpeta_desordenada / Resultados_Q3_direccion.pptx</span><span class="sz">29 KB</span></a></li><li><a href="recursos/Ficha_04/Carpeta_desordenada/Seguimiento%20ferias%202026.xlsx" download><span class="tag">XLSX</span><span class="fn">Carpeta_desordenada / Seguimiento ferias 2026.xlsx</span><span class="sz">5 KB</span></a></li><li><a href="recursos/Ficha_04/Carpeta_desordenada/Tarifa_2026_contract.xlsx" download><span class="tag">XLSX</span><span class="fn">Carpeta_desordenada / Tarifa_2026_contract.xlsx</span><span class="sz">5 KB</span></a></li><li><a href="recursos/Ficha_04/Presupuestos_piel_tapiceria/1%20-%20Presupuesto%20Curtidos%20Serrania.pdf" download><span class="tag">PDF</span><span class="fn">Presupuestos_piel_tapiceria / 1 - Presupuesto Curtidos Serrania.pdf</span><span class="sz">44 KB</span></a></li><li><a href="recursos/Ficha_04/Presupuestos_piel_tapiceria/2%20-%20Presupuesto%20Pieles%20Albufera.xlsx" download><span class="tag">XLSX</span><span class="fn">Presupuestos_piel_tapiceria / 2 - Presupuesto Pieles Albufera.xlsx</span><span class="sz">5 KB</span></a></li><li><a href="recursos/Ficha_04/Presupuestos_piel_tapiceria/3%20-%20Presupuesto%20Teneria%20del%20Mediterraneo%20%28escaneado%29.jpg" download><span class="tag">JPG</span><span class="fn">Presupuestos_piel_tapiceria / 3 - Presupuesto Teneria del Mediterraneo (escaneado).jpg</span><span class="sz">165 KB</span></a></li></ul></details>
+</article><article class="card" id="ficha-05">
+<div class="card-head"><span class="num">05</span><div><p class="eyebrow">Ficha 05</p><h3>Búsqueda web e investigación</h3></div></div>
+<p class="sub">Información actualizada de Internet para vender, diseñar y decidir mejor</p>
+<div class="btns"><a class="btn btn-dark" href="fichas/Ficha_05_Busqueda_web_e_investigacion_Huca_Habitat.pdf" download><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></svg><span>Ficha en PDF · 75 KB</span></a></div>
+<p class="nofiles">Esta ficha no necesita archivos de práctica.</p>
+</article><article class="card" id="ficha-06">
+<div class="card-head"><span class="num">06</span><div><p class="eyebrow">Ficha 06</p><h3>Gráficos y diagramas</h3></div></div>
+<p class="sub">Datos, procesos y plazos que se entienden de un vistazo</p>
+<div class="btns"><a class="btn btn-dark" href="fichas/Ficha_06_Graficos_y_diagramas_Huca_Habitat.pdf" download><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></svg><span>Ficha en PDF · 64 KB</span></a><a class="btn btn-line" href="zip/Recursos_Ficha_06_Huca_Habitat.zip" download><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span>Todos los recursos (ZIP) · 44 KB</span></a></div>
+<details><summary>Archivos para la práctica (3)</summary><ul class="files"><li><a href="recursos/Ficha_06/1%20-%20Gasto_compras_por_proveedor_2026%20%28simulado%29.xlsx" download><span class="tag">XLSX</span><span class="fn">1 - Gasto_compras_por_proveedor_2026 (simulado).xlsx</span><span class="sz">6 KB</span></a></li><li><a href="recursos/Ficha_06/2%20-%20Proceso_solicitudes_Archiproducts%20%28notas%29.docx" download><span class="tag">DOCX</span><span class="fn">2 - Proceso_solicitudes_Archiproducts (notas).docx</span><span class="sz">36 KB</span></a></li><li><a href="recursos/Ficha_06/3%20-%20Fases_pedido_hotel%20%28simulado%29.xlsx" download><span class="tag">XLSX</span><span class="fn">3 - Fases_pedido_hotel (simulado).xlsx</span><span class="sz">5 KB</span></a></li></ul></details>
+</article><article class="card" id="ficha-07">
+<div class="card-head"><span class="num">07</span><div><p class="eyebrow">Ficha 07</p><h3>Encargar tareas a Claude</h3></div></div>
+<p class="sub">Busca en Internet, redacta el informe y lo guarda en tu carpeta</p>
+<div class="btns"><a class="btn btn-dark" href="fichas/Ficha_07_Encargar_tareas_a_Claude_Huca_Habitat.pdf" download><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></svg><span>Ficha en PDF · 76 KB</span></a></div>
+<p class="nofiles">Esta ficha no necesita archivos de práctica.</p>
+</article><article class="card" id="ficha-08">
+<div class="card-head"><span class="num">08</span><div><p class="eyebrow">Ficha 08</p><h3>Proyectos en Claude</h3></div></div>
+<p class="sub">Prepara el proyecto una vez y Claude trabaja siempre con vuestras normas y documentos</p>
+<div class="btns"><a class="btn btn-dark" href="fichas/Ficha_08_Proyectos_en_Claude_Huca_Habitat.pdf" download><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></svg><span>Ficha en PDF · 122 KB</span></a><a class="btn btn-line" href="zip/Recursos_Ficha_08_Huca_Habitat.zip" download><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span>Todos los recursos (ZIP) · 222 KB</span></a></div>
+<details><summary>Archivos para la práctica (4)</summary><ul class="files"><li><a href="recursos/Ficha_08/Contexto%20del%20proyecto/Catalogo_tarifa_hoteles_2027.xlsx" download><span class="tag">XLSX</span><span class="fn">Contexto del proyecto / Catalogo_tarifa_hoteles_2027.xlsx</span><span class="sz">5 KB</span></a></li><li><a href="recursos/Ficha_08/Contexto%20del%20proyecto/Condiciones_venta_hoteles_2027.docx" download><span class="tag">DOCX</span><span class="fn">Contexto del proyecto / Condiciones_venta_hoteles_2027.docx</span><span class="sz">36 KB</span></a></li><li><a href="recursos/Ficha_08/Contexto%20del%20proyecto/Oferta_ejemplo_OF-2026-121.docx" download><span class="tag">DOCX</span><span class="fn">Contexto del proyecto / Oferta_ejemplo_OF-2026-121.docx</span><span class="sz">94 KB</span></a></li><li><a href="recursos/Ficha_08/Contexto%20del%20proyecto/Plantilla_oferta_hoteles.docx" download><span class="tag">DOCX</span><span class="fn">Contexto del proyecto / Plantilla_oferta_hoteles.docx</span><span class="sz">93 KB</span></a></li></ul></details>
+</article><article class="card" id="ficha-09">
+<div class="card-head"><span class="num">09</span><div><p class="eyebrow">Ficha 09</p><h3>Claude Docs: documentos vivos</h3></div></div>
+<p class="sub">Documentos que Claude redacta, el equipo comparte y todos siguen mejorando</p>
+<div class="btns"><a class="btn btn-dark" href="fichas/Ficha_09_Claude_Docs_Huca_Habitat.pdf" download><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></svg><span>Ficha en PDF · 145 KB</span></a><a class="btn btn-line" href="zip/Recursos_Ficha_09_Huca_Habitat.zip" download><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span>Todos los recursos (ZIP) · 149 KB</span></a></div>
+<details><summary>Archivos para la práctica (6)</summary><ul class="files"><li><a href="recursos/Ficha_09/1%20-%20Notas%20pedido%20Hotel%20Mediterraneo%20Playa.docx" download><span class="tag">DOCX</span><span class="fn">1 - Notas pedido Hotel Mediterraneo Playa.docx</span><span class="sz">36 KB</span></a></li><li><a href="recursos/Ficha_09/2%20-%20Ficha%20tecnica%20AP-180%20%28texto%20sin%20formato%29.txt" download><span class="tag">TXT</span><span class="fn">2 - Ficha tecnica AP-180 (texto sin formato).txt</span><span class="sz">1 KB</span></a></li><li><a href="recursos/Ficha_09/3%20-%20Acta%20reunion%20Direccion%20noviembre.docx" download><span class="tag">DOCX</span><span class="fn">3 - Acta reunion Direccion noviembre.docx</span><span class="sz">36 KB</span></a></li><li><a href="recursos/Ficha_09/4%20-%20Ideas%20argumentario%20hoteles%20%28notas%20comerciales%29.docx" download><span class="tag">DOCX</span><span class="fn">4 - Ideas argumentario hoteles (notas comerciales).docx</span><span class="sz">36 KB</span></a></li><li><a href="recursos/Ficha_09/5%20-%20BOM_Aparador_AP-180%20%28exportado%20de%20Inventor%2C%20simulado%29.xlsx" download><span class="tag">XLSX</span><span class="fn">5 - BOM_Aparador_AP-180 (exportado de Inventor, simulado).xlsx</span><span class="sz">6 KB</span></a></li><li><a href="recursos/Ficha_09/6%20-%20Plano_Aparador_AP-180%20%28exportado%20de%20Inventor%2C%20simulado%29.pdf" download><span class="tag">PDF</span><span class="fn">6 - Plano_Aparador_AP-180 (exportado de Inventor, simulado).pdf</span><span class="sz">44 KB</span></a></li></ul></details>
+</article><article class="card" id="ficha-10">
+<div class="card-head"><span class="num">10</span><div><p class="eyebrow">Ficha 10</p><h3>Presentaciones con Claude</h3></div></div>
+<p class="sub">Propuestas de interiorismo, ofertas y documentación técnica convertidas en diapositivas</p>
+<div class="btns"><a class="btn btn-dark" href="fichas/Ficha_10_Presentaciones_con_Claude_Huca_Habitat.pdf" download><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></svg><span>Ficha en PDF · 92 KB</span></a><a class="btn btn-line" href="zip/Recursos_Ficha_10_Huca_Habitat_parte1.zip" download><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span>Todos los recursos (ZIP) · parte 1 de 2 · 18,3 MB</span></a><a class="btn btn-line" href="zip/Recursos_Ficha_10_Huca_Habitat_parte2.zip" download><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span>Todos los recursos (ZIP) · parte 2 de 2 · 13,2 MB</span></a></div>
+<details><summary>Archivos para la práctica (19)</summary><ul class="files"><li><a href="recursos/Ficha_10/1%20-%20Briefing%20interiorismo%20Hotel%20Mediterraneo%20Playa.docx" download><span class="tag">DOCX</span><span class="fn">1 - Briefing interiorismo Hotel Mediterraneo Playa.docx</span><span class="sz">37 KB</span></a></li><li><a href="recursos/Ficha_10/2%20-%20Oferta%20OF-2027-001%20Hotel%20Mediterraneo%20Playa.docx" download><span class="tag">DOCX</span><span class="fn">2 - Oferta OF-2027-001 Hotel Mediterraneo Playa.docx</span><span class="sz">94 KB</span></a></li><li><a href="recursos/Ficha_10/3%20-%20Logotipo%20de%20la%20marca.jpg" download><span class="tag">JPG</span><span class="fn">3 - Logotipo de la marca.jpg</span><span class="sz">44 KB</span></a></li><li><a href="recursos/Ficha_10/3b%20-%20Sistema%20de%20identidad%20de%20marca%20Huca%20Habitat.pdf" download><span class="tag">PDF</span><span class="fn">3b - Sistema de identidad de marca Huca Habitat.pdf</span><span class="sz">4,5 MB</span></a></li><li><a href="recursos/Ficha_10/3c%20-%20Plantilla%20presentaciones%20Huca%20Habitat.pptx" download><span class="tag">PPTX</span><span class="fn">3c - Plantilla presentaciones Huca Habitat.pptx</span><span class="sz">52 KB</span></a></li><li><a href="recursos/Ficha_10/4%20-%20Gasto_compras_por_proveedor_2026%20%28simulado%29.xlsx" download><span class="tag">XLSX</span><span class="fn">4 - Gasto_compras_por_proveedor_2026 (simulado).xlsx</span><span class="sz">6 KB</span></a></li><li><a href="recursos/Ficha_10/5%20-%20Ficha%20tecnica%20AP-180%20%28texto%20sin%20formato%29.txt" download><span class="tag">TXT</span><span class="fn">5 - Ficha tecnica AP-180 (texto sin formato).txt</span><span class="sz">1 KB</span></a></li><li><a href="recursos/Ficha_10/6%20-%20Plano_Aparador_AP-180%20%28exportado%20de%20Inventor%2C%20simulado%29.pdf" download><span class="tag">PDF</span><span class="fn">6 - Plano_Aparador_AP-180 (exportado de Inventor, simulado).pdf</span><span class="sz">44 KB</span></a></li><li><a href="recursos/Ficha_10/7%20-%20Im%C3%A1genes/Amanecer%20costero%20desde%20el%20balc%C3%B3n.png" download><span class="tag">PNG</span><span class="fn">7 - Imágenes / Amanecer costero desde el balcón.png</span><span class="sz">2,3 MB</span></a></li><li><a href="recursos/Ficha_10/7%20-%20Im%C3%A1genes/Artesano%20lijando%20madera%20en%20taller%20r%C3%BAstico.png" download><span class="tag">PNG</span><span class="fn">7 - Imágenes / Artesano lijando madera en taller rústico.png</span><span class="sz">2,4 MB</span></a></li><li><a href="recursos/Ficha_10/7%20-%20Im%C3%A1genes/Cabecero%20de%20cuero%20y%20lino%20c%C3%A1lido.png" download><span class="tag">PNG</span><span class="fn">7 - Imágenes / Cabecero de cuero y lino cálido.png</span><span class="sz">3,1 MB</span></a></li><li><a href="recursos/Ficha_10/7%20-%20Im%C3%A1genes/Caj%C3%B3n%20de%20roble%20en%20movimiento.png" download><span class="tag">PNG</span><span class="fn">7 - Imágenes / Cajón de roble en movimiento.png</span><span class="sz">2,2 MB</span></a></li><li><a href="recursos/Ficha_10/7%20-%20Im%C3%A1genes/Dormitorio%20mediterr%C3%A1neo%20con%20vistas%20al%20mar.png" download><span class="tag">PNG</span><span class="fn">7 - Imágenes / Dormitorio mediterráneo con vistas al mar.png</span><span class="sz">2,3 MB</span></a></li><li><a href="recursos/Ficha_10/7%20-%20Im%C3%A1genes/Mesa%20de%20dise%C3%B1o%20interior%20con%20materiales%20c%C3%A1lidos.png" download><span class="tag">PNG</span><span class="fn">7 - Imágenes / Mesa de diseño interior con materiales cálidos.png</span><span class="sz">2,8 MB</span></a></li><li><a href="recursos/Ficha_10/7%20-%20Im%C3%A1genes/Rinc%C3%B3n%20de%20dormitorio%20ba%C3%B1ado%20por%20el%20sol.png" download><span class="tag">PNG</span><span class="fn">7 - Imágenes / Rincón de dormitorio bañado por el sol.png</span><span class="sz">2,2 MB</span></a></li><li><a href="recursos/Ficha_10/7%20-%20Im%C3%A1genes/Sill%C3%B3n%20de%20cuero%20junto%20a%20la%20ventana.png" download><span class="tag">PNG</span><span class="fn">7 - Imágenes / Sillón de cuero junto a la ventana.png</span><span class="sz">2,3 MB</span></a></li><li><a href="recursos/Ficha_10/7%20-%20Im%C3%A1genes/Textura%20de%20cuero%20marr%C3%B3n%20desgastado-2.png" download><span class="tag">PNG</span><span class="fn">7 - Imágenes / Textura de cuero marrón desgastado-2.png</span><span class="sz">3,0 MB</span></a></li><li><a href="recursos/Ficha_10/7%20-%20Im%C3%A1genes/Textura%20de%20madera%20de%20roble%20con%20nudos%20naturales-1.png" download><span class="tag">PNG</span><span class="fn">7 - Imágenes / Textura de madera de roble con nudos naturales-1.png</span><span class="sz">3,3 MB</span></a></li><li><a href="recursos/Ficha_10/7%20-%20Im%C3%A1genes/Textura%20met%C3%A1lica%20dorada%20cepillada-3.png" download><span class="tag">PNG</span><span class="fn">7 - Imágenes / Textura metálica dorada cepillada-3.png</span><span class="sz">2,7 MB</span></a></li></ul></details>
+</article><article class="card" id="ficha-11">
+<div class="card-head"><span class="num">11</span><div><p class="eyebrow">Ficha 11</p><h3>Hoja de cálculo con Claude</h3></div></div>
+<p class="sub">Análisis de los datos que exportáis del ERP: ventas, pedidos a proveedores y escandallos</p>
+<div class="btns"><a class="btn btn-dark" href="fichas/Ficha_11_Hoja_de_calculo_con_Claude_Huca_Habitat.pdf" download><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></svg><span>Ficha en PDF · 98 KB</span></a><a class="btn btn-line" href="zip/Recursos_Ficha_11_Huca_Habitat.zip" download><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span>Todos los recursos (ZIP) · 18 KB</span></a></div>
+<details><summary>Archivos para la práctica (4)</summary><ul class="files"><li><a href="recursos/Ficha_11/1%20-%20Ventas_2026%20%28exportado%20del%20ERP%2C%20simulado%29.csv" download><span class="tag">CSV</span><span class="fn">1 - Ventas_2026 (exportado del ERP, simulado).csv</span><span class="sz">6 KB</span></a></li><li><a href="recursos/Ficha_11/2%20-%20Pedidos_a_proveedores_sep-nov_2026%20%28exportado%20del%20ERP%2C%20simulado%29.xlsx" download><span class="tag">XLSX</span><span class="fn">2 - Pedidos_a_proveedores_sep-nov_2026 (exportado del ERP, simulado).xlsx</span><span class="sz">6 KB</span></a></li><li><a href="recursos/Ficha_11/3%20-%20Tarifa_materiales_2027%20%28exportado%20del%20ERP%2C%20simulado%29.xlsx" download><span class="tag">XLSX</span><span class="fn">3 - Tarifa_materiales_2027 (exportado del ERP, simulado).xlsx</span><span class="sz">5 KB</span></a></li><li><a href="recursos/Ficha_11/4%20-%20BOM_Aparador_AP-180%20%28exportado%20de%20Inventor%2C%20simulado%29.xlsx" download><span class="tag">XLSX</span><span class="fn">4 - BOM_Aparador_AP-180 (exportado de Inventor, simulado).xlsx</span><span class="sz">6 KB</span></a></li></ul></details>
+</article><article class="card" id="ficha-12">
+<div class="card-head"><span class="num">12</span><div><p class="eyebrow">Ficha 12</p><h3>Skills de Anthropic</h3></div></div>
+<p class="sub">Cinco skills incluidas en Claude para investigar, crear PDF, comunicar, redactar procedimientos y diseñar carteles</p>
+<div class="btns"><a class="btn btn-dark" href="fichas/Ficha_12_Skills_de_Anthropic_Huca_Habitat.pdf" download><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></svg><span>Ficha en PDF · 101 KB</span></a><a class="btn btn-line" href="zip/Recursos_Ficha_12_Huca_Habitat.zip" download><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span>Todos los recursos (ZIP) · 5,4 MB</span></a></div>
+<details><summary>Archivos para la práctica (8)</summary><ul class="files"><li><a href="recursos/Ficha_12/1%20-%20Ficha%20tecnica%20AP-180%20%28texto%20sin%20formato%29.txt" download><span class="tag">TXT</span><span class="fn">1 - Ficha tecnica AP-180 (texto sin formato).txt</span><span class="sz">1 KB</span></a></li><li><a href="recursos/Ficha_12/2%20-%20BOM_Aparador_AP-180%20%28exportado%20de%20Inventor%2C%20simulado%29.xlsx" download><span class="tag">XLSX</span><span class="fn">2 - BOM_Aparador_AP-180 (exportado de Inventor, simulado).xlsx</span><span class="sz">6 KB</span></a></li><li><a href="recursos/Ficha_12/3%20-%20Plano_Aparador_AP-180%20%28exportado%20de%20Inventor%2C%20simulado%29.pdf" download><span class="tag">PDF</span><span class="fn">3 - Plano_Aparador_AP-180 (exportado de Inventor, simulado).pdf</span><span class="sz">44 KB</span></a></li><li><a href="recursos/Ficha_12/4%20-%20Logotipo%20de%20la%20marca.jpg" download><span class="tag">JPG</span><span class="fn">4 - Logotipo de la marca.jpg</span><span class="sz">44 KB</span></a></li><li><a href="recursos/Ficha_12/5%20-%20Notas%20reunion%20produccion%20cambio%20de%20acabado.docx" download><span class="tag">DOCX</span><span class="fn">5 - Notas reunion produccion cambio de acabado.docx</span><span class="sz">36 KB</span></a></li><li><a href="recursos/Ficha_12/6%20-%20Notas%20recepcion%20de%20mercancia%20%28almacen%29.docx" download><span class="tag">DOCX</span><span class="fn">6 - Notas recepcion de mercancia (almacen).docx</span><span class="sz">36 KB</span></a></li><li><a href="recursos/Ficha_12/7%20-%20Aparador%20de%20roble%2C%20cuero%20y%20laton.png" download><span class="tag">PNG</span><span class="fn">7 - Aparador de roble, cuero y laton.png</span><span class="sz">2,0 MB</span></a></li><li><a href="recursos/Ficha_12/8%20-%20Sistema%20de%20identidad%20de%20marca%20Huca%20Habitat.pdf" download><span class="tag">PDF</span><span class="fn">8 - Sistema de identidad de marca Huca Habitat.pdf</span><span class="sz">4,5 MB</span></a></li></ul></details>
+</article><article class="card" id="ficha-13">
+<div class="card-head"><span class="num">13</span><div><p class="eyebrow">Ficha 13</p><h3>Skills: enseñar a Claude vuestra forma de trabajar</h3></div></div>
+<p class="sub">Tres skills propias: memoria técnica, oferta para hoteles e informe de compras</p>
+<div class="btns"><a class="btn btn-dark" href="fichas/Ficha_13_Skills_propias_Huca_Habitat.pdf" download><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></svg><span>Ficha en PDF · 93 KB</span></a><a class="btn btn-line" href="zip/Recursos_Ficha_13_Huca_Habitat.zip" download><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span>Todos los recursos (ZIP) · 3,6 MB</span></a></div>
+<details><summary>Archivos para la práctica (11)</summary><ul class="files"><li><a href="recursos/Ficha_13/1%20-%20Sistema%20de%20identidad%20de%20marca%20Huca%20Habitat.pdf" download><span class="tag">PDF</span><span class="fn">1 - Sistema de identidad de marca Huca Habitat.pdf</span><span class="sz">4,5 MB</span></a></li><li><a href="recursos/Ficha_13/10%20-%20Correo%20solicitud%20Hotel%20Sol%20de%20Denia.txt" download><span class="tag">TXT</span><span class="fn">10 - Correo solicitud Hotel Sol de Denia.txt</span><span class="sz">1 KB</span></a></li><li><a href="recursos/Ficha_13/11%20-%20Gasto_compras_por_proveedor_2026%20%28exportado%20del%20ERP%2C%20simulado%29.xlsx" download><span class="tag">XLSX</span><span class="fn">11 - Gasto_compras_por_proveedor_2026 (exportado del ERP, simulado).xlsx</span><span class="sz">6 KB</span></a></li><li><a href="recursos/Ficha_13/2%20-%20Logotipo%20de%20la%20marca.jpg" download><span class="tag">JPG</span><span class="fn">2 - Logotipo de la marca.jpg</span><span class="sz">44 KB</span></a></li><li><a href="recursos/Ficha_13/3%20-%20Ficha%20tecnica%20AP-180%20%28texto%20sin%20formato%29.txt" download><span class="tag">TXT</span><span class="fn">3 - Ficha tecnica AP-180 (texto sin formato).txt</span><span class="sz">1 KB</span></a></li><li><a href="recursos/Ficha_13/4%20-%20BOM_Aparador_AP-180%20%28exportado%20de%20Inventor%2C%20simulado%29.xlsx" download><span class="tag">XLSX</span><span class="fn">4 - BOM_Aparador_AP-180 (exportado de Inventor, simulado).xlsx</span><span class="sz">6 KB</span></a></li><li><a href="recursos/Ficha_13/5%20-%20Plano_Aparador_AP-180%20%28exportado%20de%20Inventor%2C%20simulado%29.pdf" download><span class="tag">PDF</span><span class="fn">5 - Plano_Aparador_AP-180 (exportado de Inventor, simulado).pdf</span><span class="sz">44 KB</span></a></li><li><a href="recursos/Ficha_13/6%20-%20Como%20hacemos%20las%20ofertas%20para%20hoteles.docx" download><span class="tag">DOCX</span><span class="fn">6 - Como hacemos las ofertas para hoteles.docx</span><span class="sz">37 KB</span></a></li><li><a href="recursos/Ficha_13/7%20-%20Plantilla_oferta_hoteles.docx" download><span class="tag">DOCX</span><span class="fn">7 - Plantilla_oferta_hoteles.docx</span><span class="sz">93 KB</span></a></li><li><a href="recursos/Ficha_13/8%20-%20Condiciones_venta_hoteles_2027.docx" download><span class="tag">DOCX</span><span class="fn">8 - Condiciones_venta_hoteles_2027.docx</span><span class="sz">36 KB</span></a></li><li><a href="recursos/Ficha_13/9%20-%20Catalogo_tarifa_hoteles_2027.xlsx" download><span class="tag">XLSX</span><span class="fn">9 - Catalogo_tarifa_hoteles_2027.xlsx</span><span class="sz">5 KB</span></a></li></ul></details>
+</article><article class="card" id="ficha-14">
+<div class="card-head"><span class="num">14</span><div><p class="eyebrow">Ficha 14</p><h3>Conectores</h3></div></div>
+<p class="sub">Claude trabaja dentro de vuestras aplicaciones: correo, calendario, Canva y Adobe</p>
+<div class="btns"><a class="btn btn-dark" href="fichas/Ficha_14_Conectores_Huca_Habitat.pdf" download><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></svg><span>Ficha en PDF · 90 KB</span></a><a class="btn btn-line" href="zip/Recursos_Ficha_14_Huca_Habitat.zip" download><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span>Todos los recursos (ZIP) · 5,4 MB</span></a></div>
+<details><summary>Archivos para la práctica (5)</summary><ul class="files"><li><a href="recursos/Ficha_14/1%20-%20Aparador%20de%20roble%2C%20cuero%20y%20laton.png" download><span class="tag">PNG</span><span class="fn">1 - Aparador de roble, cuero y laton.png</span><span class="sz">2,0 MB</span></a></li><li><a href="recursos/Ficha_14/2%20-%20Sistema%20de%20identidad%20de%20marca%20Huca%20Habitat.pdf" download><span class="tag">PDF</span><span class="fn">2 - Sistema de identidad de marca Huca Habitat.pdf</span><span class="sz">4,5 MB</span></a></li><li><a href="recursos/Ficha_14/3%20-%20Ficha%20tecnica%20AP-180%20%28texto%20sin%20formato%29.txt" download><span class="tag">TXT</span><span class="fn">3 - Ficha tecnica AP-180 (texto sin formato).txt</span><span class="sz">1 KB</span></a></li><li><a href="recursos/Ficha_14/4%20-%20Oferta%20OF-2027-001%20Hotel%20Mediterraneo%20Playa.pdf" download><span class="tag">PDF</span><span class="fn">4 - Oferta OF-2027-001 Hotel Mediterraneo Playa.pdf</span><span class="sz">117 KB</span></a></li><li><a href="recursos/Ficha_14/5%20-%20Plano_Aparador_AP-180%20%28exportado%20de%20Inventor%2C%20simulado%29.pdf" download><span class="tag">PDF</span><span class="fn">5 - Plano_Aparador_AP-180 (exportado de Inventor, simulado).pdf</span><span class="sz">44 KB</span></a></li></ul></details>
+</article><article class="card" id="ficha-15">
+<div class="card-head"><span class="num">15</span><div><p class="eyebrow">Ficha 15</p><h3>Tareas programadas</h3></div></div>
+<p class="sub">Claude repite solo los trabajos de cada día o de cada semana: informes, resúmenes del correo y noticias del sector</p>
+<div class="btns"><a class="btn btn-dark" href="fichas/Ficha_15_Tareas_programadas_Huca_Habitat.pdf" download><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></svg><span>Ficha en PDF · 91 KB</span></a><a class="btn btn-line" href="zip/Recursos_Ficha_15_Huca_Habitat.zip" download><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span>Todos los recursos (ZIP) · 6 KB</span></a></div>
+<details><summary>Archivos para la práctica (1)</summary><ul class="files"><li><a href="recursos/Ficha_15/Informes%20ERP%20-%20Huca%20Habitat/Ventas_semanales_2026%20%28exportado%20del%20ERP%2C%20simulado%29.xlsx" download><span class="tag">XLSX</span><span class="fn">Informes ERP - Huca Habitat / Ventas_semanales_2026 (exportado del ERP, simulado).xlsx</span><span class="sz">6 KB</span></a></li></ul></details>
+</article>
+</div>
+</div>
+</section>
+
+<section class="block" id="repaso">
+<div class="wrap">
+<div class="block-head"><div><p class="eyebrow">Para después de clase</p><h2>Material de repaso</h2><span class="line"></span><p>Guías rápidas para consultar en tu puesto de trabajo.</p></div></div>
+<div class="review">
+<div class="panel dark">
+<h3>Método DAPEN+R</h3>
+<p class="intro">Siete componentes, uno por línea: el Rol abre el prompt y la Revisión lo cierra.</p>
+<ul class="dapenr"><li><span class="let">R</span><div><strong>Rol</strong><span>¿Qué papel debe adoptar Claude?</span></div></li><li><span class="let">A</span><div><strong>Acción</strong><span>¿Qué tiene que hacer exactamente?</span></div></li><li><span class="let">D</span><div><strong>Datos</strong><span>¿Con qué información trabaja?</span></div></li><li><span class="let">P</span><div><strong>Público</strong><span>¿A quién va dirigido el resultado?</span></div></li><li><span class="let">E</span><div><strong>Estilo</strong><span>¿Con qué tono y formato?</span></div></li><li><span class="let">N</span><div><strong>Negación</strong><span>¿Qué debe evitar?</span></div></li><li><span class="let">+R</span><div><strong>Revisión</strong><span>¿Qué debe comprobar antes de entregarlo?</span></div></li></ul>
+</div>
+<div class="stackp">
+<div class="panel">
+<h3>Tres formas de pedir</h3>
+<ul class="plain">
+<li><strong>Rol:</strong> la más rápida. «Actúa como [puesto] con experiencia en [especialidad]…»</li>
+<li><strong>DAPEN+R:</strong> la completa, en siete líneas.</li>
+<li><strong>Entrevista:</strong> «Antes de responder, hazme las preguntas necesarias».</li>
+</ul>
+</div>
+<div class="panel">
+<h3>Los siete apartados de tu perfil</h3>
+<ol class="plain">
+<li>Quién soy</li><li>Uso Claude para</li><li>Prefiero respuestas</li><li>Forma de trabajar</li><li>Estilo de comunicación</li><li>Evitar siempre</li><li>Formato de las respuestas</li>
+</ol>
+<p class="intro" style="margin:12px 0 0">Se escriben en Configuración ▸ General ▸ Instrucciones para Claude.</p>
+</div>
+</div>
+</div>
+<div class="skills-list" style="margin-top:22px">
+<div class="panel">
+<h3>Skills de Anthropic (Ficha 12)</h3>
+<p class="intro">Vienen incluidas en Claude. En el chat, escribe / y su nombre.</p>
+<ul class="plain">
+<li><code>anthropic-skills:deep-research</code></li>
+<li><code>anthropic-skills:pdf</code></li>
+<li><code>anthropic-skills:internal-comms</code></li>
+<li><code>anthropic-skills:doc-coauthoring</code></li>
+<li><code>anthropic-skills:canvas-design</code></li>
+</ul>
+</div>
+<div class="panel">
+<h3>Vuestras skills (Ficha 13)</h3>
+<p class="intro">Una por departamento, creadas en clase con vuestros documentos.</p>
+<ul class="plain">
+<li><code>memoria-tecnica-huca</code> · Oficina Técnica</li>
+<li><code>oferta-hoteles</code> · Marketing / Comercial</li>
+<li><code>informe-compras-mensual</code> · Dirección / Administración / Compras</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<div class="cols">
+<div><h4>DAPEN Centro de Estudios</h4><p style="margin:0">Formación en inteligencia artificial, automatización y herramientas digitales para empresas.</p></div>
+<div><h4>Contacto</h4><p style="margin:0"><a href="https://www.dapencentroestudios.com" target="_blank" rel="noopener">www.dapencentroestudios.com</a><br><a href="mailto:daniel@grupodapen.com">daniel@grupodapen.com</a></p></div>
+<div><h4>Aviso</h4><p style="margin:0">Todos los datos y documentos de los archivos de prácticas son simulados o inventados para practicar y no contienen datos reales de clientes.</p></div>
+</div>
+<p class="legal">Curso de automatización de tareas con Claude · Huca Habitat, S.L. · Hurtado es una marca de Huca Habitat, S.L.</p>
+</div>
+</footer>
+</body>
+</html>
