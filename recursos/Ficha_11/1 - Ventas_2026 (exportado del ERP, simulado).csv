@@ -1,0 +1,49 @@
+﻿PEDIDO;FECHA;CLIENTE;TIPO_CLIENTE;PAIS;CANAL;FAMILIA;REFERENCIA;UNIDADES;IMPORTE_VENTA;COSTE;ESTADO
+PV-26-001;03/01/2026;Hotel Costa Blanca Suites;Hotel;España;Comercial directo;Butacas;BU-200;16;19.840,00;11.175,40;Facturado
+PV-26-002;06/01/2026;Hotel Puerto Azul;Hotel;España;Comercial directo;Camas y cabeceros;CA-200;18;35.280,00;20.604,28;Facturado
+PV-26-003;07/01/2026;Gulf Interiors;Distribuidor;Emiratos Árabes Unidos;Distribuidor;Camas y cabeceros;CA-140;3;5.640,00;3.340,89;Facturado
+PV-26-004;20/01/2026;Hotel Puerto Azul;Hotel;España;Comercial directo;Camas y cabeceros;CA-120;4;6.880,00;4.081,28;Facturado
+PV-26-005;08/02/2026;Gulf Interiors;Distribuidor;Emiratos Árabes Unidos;Distribuidor;Sillas;SI-160;6;2.580,00;1.393,06;Facturado
+PV-26-006;18/02/2026;Gulf Interiors;Distribuidor;Emiratos Árabes Unidos;Distribuidor;Aparadores;AP-120;1;3.170,00;1.626,46;Facturado
+PV-26-007;19/02/2026;Studio Aurora;Distribuidor;Italia;Distribuidor;Sillas;SI-120;2;840,00;448,96;Facturado
+PV-26-008;22/02/2026;Hamptons Living LLC;Distribuidor;Estados Unidos;Distribuidor;Aparadores;AP-120;2;6.260,00;5.008,00;Facturado
+PV-26-009;03/03/2026;Estudio Nórdico Interiorismo;Estudio de interiorismo;España;Comercial directo;Camas y cabeceros;CA-160;1;2.010,00;1.149,70;Facturado
+PV-26-010;08/03/2026;Interiores Albufera;Estudio de interiorismo;España;Comercial directo;Aparadores;AP-120;3;10.110,00;5.136,70;Facturado
+PV-26-011;13/03/2026;Atelier Rive Gauche;Estudio de interiorismo;Francia;Feria;Mesas de comedor;MC-180;1;2.580,00;1.327,18;Facturado
+PV-26-012;15/03/2026;Hotel Puerto Azul;Hotel;España;Comercial directo;Aparadores;AP-200;18;53.820,00;28.085,97;Facturado
+PV-26-013;11/04/2026;Hotel Puerto Azul;Hotel;España;Comercial directo;Mesas de comedor;MC-160;6;14.820,00;7.531,24;Facturado
+PV-26-014;13/04/2026;Atelier Rive Gauche;Estudio de interiorismo;Francia;Comercial directo;Mesitas;ME-180;2;1.060,00;589,46;Facturado
+PV-26-015;19/04/2026;Atelier Rive Gauche;Estudio de interiorismo;Francia;Comercial directo;Aparadores;AP-160;2;6.860,00;3.668,83;Facturado
+PV-26-016;19/04/2026;Hotel Puerto Azul;Hotel;España;Comercial directo;Mesas de comedor;MC-120;6;17.160,00;8.632,52;Facturado
+PV-26-017;08/05/2026;Hamptons Living LLC;Distribuidor;Estados Unidos;Distribuidor;Aparadores;AP-120;1;2.940,00;1.536,39;Facturado
+PV-26-018;08/05/2026;Particular (Valencia);Particular;España;Archiproducts;Mesas de comedor;MC-200;3;7.320,00;3.584,05;Facturado
+PV-26-019;18/05/2026;Atelier Rive Gauche;Estudio de interiorismo;Francia;Comercial directo;Mesitas;ME-140;2;1.000,00;564,33;Facturado
+PV-26-020;19/05/2026;Particular (Valencia);Particular;España;Archiproducts;Sillas;SI-180;4;1.720,00;924,84;Facturado
+PV-26-021;04/06/2026;Hamptons Living LLC;Distribuidor;Estados Unidos;Distribuidor;Butacas;BU-120;4;4.960,00;2.750,42;Facturado
+PV-26-022;05/06/2026;Studio Aurora;Distribuidor;Italia;Distribuidor;Camas y cabeceros;CA-140;1;2.060,00;1.648,00;Facturado
+PV-26-023;07/06/2026;Gulf Interiors;Distribuidor;Emiratos Árabes Unidos;Distribuidor;Camas y cabeceros;CA-120;4;7.760,00;4.441,45;Facturado
+PV-26-024;20/06/2026;Hotel Costa Blanca Suites;Hotel;España;Comercial directo;Sillas;SI-180;12;4.800,00;2.691,28;Facturado
+PV-26-025;01/07/2026;Hotel Puerto Azul;Hotel;España;Comercial directo;Aparadores;AP-200;18;59.940,00;32.034,24;Facturado
+PV-26-026;05/07/2026;Interiores Albufera;Estudio de interiorismo;España;Comercial directo;Camas y cabeceros;CA-180;4;8.320,00;4.707,52;Facturado
+PV-26-027;05/07/2026;Interiores Albufera;Estudio de interiorismo;España;Comercial directo;Mesitas;ME-200;12;6.720,00;3.782,27;Facturado
+PV-26-028;06/07/2026;Estudio Nórdico Interiorismo;Estudio de interiorismo;España;Comercial directo;Sillas;SI-160;6;2.520,00;1.349,45;Facturado
+PV-26-029;03/08/2026;Estudio Nórdico Interiorismo;Estudio de interiorismo;España;Comercial directo;Butacas;BU-120;1;1.410,00;794,97;Facturado
+PV-26-030;14/08/2026;Interiores Albufera;Estudio de interiorismo;España;Comercial directo;Sillas;SI-120;1;440,00;247,82;Facturado
+PV-26-031;19/08/2026;Gulf Interiors;Distribuidor;Emiratos Árabes Unidos;Distribuidor;Camas y cabeceros;CA-120;1;1.950,00;1.123,02;Facturado
+PV-26-032;24/08/2026;Gulf Interiors;Distribuidor;Emiratos Árabes Unidos;Distribuidor;Camas y cabeceros;CA-140;2;3.980,00;2.363,83;Facturado
+PV-26-033;08/09/2026;Hotel Costa Blanca Suites;Hotel;España;Comercial directo;Camas y cabeceros;CA-120;6;11.640,00;6.743,49;Facturado
+PV-26-034;09/09/2026;Particular (Valencia);Particular;España;Feria;Aparadores;AP-180;1;2.940,00;1.493,54;Facturado
+PV-26-035;10/09/2026;Gulf Interiors;Distribuidor;Emiratos Árabes Unidos;Distribuidor;Camas y cabeceros;CA-140;3;5.430,00;3.057,05;Facturado
+PV-26-036;18/09/2026;Interiores Albufera;Estudio de interiorismo;España;Comercial directo;Butacas;BU-120;4;5.360,00;3.048,35;Facturado
+PV-26-037;07/10/2026;Atelier Rive Gauche;Estudio de interiorismo;Francia;Comercial directo;Mesas de comedor;MC-140;3;7.350,00;3.767,79;Facturado
+PV-26-038;21/10/2026;Gulf Interiors;Distribuidor;Emiratos Árabes Unidos;Distribuidor;Mesas de comedor;MC-180;2;5.100,00;2.511,84;Facturado
+PV-26-039;22/10/2026;Particular (Valencia);Particular;España;Archiproducts;Mesas de comedor;MC-180;4;9.720,00;4.978,31;Facturado
+PV-26-040;23/10/2026;Casa Linden Design;Distribuidor;Alemania;Distribuidor;Butacas;BU-120;2;2.880,00;2.304,00;Facturado
+PV-26-041;08/11/2026;Hotel Puerto Azul;Hotel;España;Comercial directo;Mesitas;ME-140;12;6.480,00;3.525,32;Pendiente de servir
+PV-26-042;10/11/2026;Hotel Puerto Azul;Hotel;España;Comercial directo;Sillas;SI-200;32;13.760,00;7.468,59;Pendiente de servir
+PV-26-043;11/11/2026;Hamptons Living LLC;Distribuidor;Estados Unidos;Distribuidor;Mesitas;ME-120;8;4.320,00;2.392,40;Pendiente de servir
+PV-26-044;27/11/2026;Studio Aurora;Distribuidor;Italia;Distribuidor;Mesas de comedor;MC-180;1;2.570,00;1.267,67;Servido
+PV-26-045;03/12/2026;Hotel Puerto Azul;Hotel;España;Comercial directo;Mesitas;ME-140;6;3.000,00;1.683,57;Pendiente de servir
+PV-26-046;04/12/2026;Casa Linden Design;Distribuidor;Alemania;Distribuidor;Mesas de comedor;MC-140;2;5.480,00;2.746,52;Servido
+PV-26-047;05/12/2026;Estudio Nórdico Interiorismo;Estudio de interiorismo;España;Comercial directo;Butacas;BU-200;3;3.750,00;2.131,54;Servido
+PV-26-048;09/12/2026;Atelier Rive Gauche;Estudio de interiorismo;Francia;Comercial directo;Butacas;BU-120;2;2.520,00;1.394,24;Pendiente de servir
