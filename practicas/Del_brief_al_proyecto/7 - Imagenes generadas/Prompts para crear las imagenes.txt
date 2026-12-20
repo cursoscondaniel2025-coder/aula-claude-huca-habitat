@@ -1,0 +1,16 @@
+PROMPTS PARA CREAR LAS IMÁGENES DEL MOODBOARD · Hotel Casa Llum (ficticio)
+Úsalos en Adobe Firefly, Canva u otro generador de imágenes.
+Guarda cada imagen en esta carpeta con el nombre indicado.
+Las imágenes generadas son ambientaciones: no muestran productos reales de Huca Habitat.
+
+1 - Habitacion doble.png
+Fotografía realista de una habitación doble de un hotel boutique en un palacete del siglo XIX en Valencia, estilo «Luz de Valencia». Techos altos con molduras blancas, paredes en blanco cal, suelo de baldosa hidráulica original en tonos terracota y verde oliva, cama con cabecero tapizado en piel color coñac, mesitas de roble natural con detalles en latón mate y un balcón con luz natural de mañana. Ambiente luminoso, cálido y tranquilo. Sin personas y sin texto. Formato horizontal.
+
+2 - Suite junior zona de estar.png
+Fotografía realista de la zona de estar de una suite júnior en un palacete rehabilitado del centro de Valencia. Dos butacas tapizadas en piel color coñac con base metálica en bronce, un aparador bajo de roble natural, cortinas de lino blanco, techos altos con molduras, suelo de baldosa hidráulica y dos balcones con luz de tarde. Ambiente elegante y sereno. Sin personas y sin texto. Formato horizontal.
+
+3 - Materiales.png
+Composición vista desde arriba de muestras de materiales sobre una tela de lino blanco: madera de roble natural, piel color coñac, una pieza de baldosa hidráulica en terracota y verde oliva, metal en latón mate y una muestra de pintura blanco cal. Luz natural suave, sombras ligeras, estilo editorial de revista de interiorismo. Sin texto. Formato cuadrado.
+
+4 - Detalle de luz y arquitectura.png
+Fotografía de detalle de una esquina de habitación en un palacete valenciano: moldura de escayola en el techo, una puerta de balcón de madera antigua abierta y la luz del sol entrando sobre el suelo de baldosa hidráulica. Tonos blanco cal, terracota y verde oliva. Estilo editorial, sin personas y sin texto. Formato vertical.
